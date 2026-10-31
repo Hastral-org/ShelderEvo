@@ -3,7 +3,7 @@
 //========================================================================
 /*:
  * @target MZ
- * @plugindesc [Tier 4] v0.5.1 SEMZ_entity
+ * @plugindesc [Tier 4] v0.6.0 SEMZ_entity
  * @author Matheraptor
  * @url https://matheraptor.itch.io/
  *
