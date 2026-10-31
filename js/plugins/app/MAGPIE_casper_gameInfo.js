@@ -3,7 +3,7 @@
 //========================================================================
 /*:
  * @target MZ
- * @plugindesc [TIER_Casper_2] v0.35.0 MAGPIE Casper GameInfo modifications
+ * @plugindesc [TIER_Casper_2] v1.0.0 MAGPIE Casper GameInfo modifications
  * @author Matheraptor
  * @url https://matheraptor.itch.io/
  *
@@ -18,6 +18,9 @@
  * -----------------------------------------------------------------------
  * CHANGELOG
  * -----------------------------------------------------------------------
+ * v1.0.0 2026 10 30
+ * - FIXED: updated address of ".printVersion()"
+ *
  * v0.35.0 2026 06 07
  * - initial build
  */
@@ -26,7 +29,7 @@
 /**
  * @namespace
  * @author Matheraptor
- * @version 0.35.0
+ * @version 1.0.0
  * @desc
  */
 //========================================================================
@@ -54,6 +57,7 @@ MAGPIE.addons.Casper.GameInfo = {};
 MAGPIE.addons.Casper.GameInfo.meta = {
   name: "CasperGaming GameInfo",
   firmwareName: "CGMZ_GameInfo",
+  version: [1, 0, 0],
 };
 MAGPIE.addons.Casper.GameInfo._createForeground =
   Scene_Title.prototype.createForeground;
@@ -83,7 +87,7 @@ MAGPIE.printGameInfo = function () {
   try {
     const gameName = MAGPIE.SHELDEREVO.meta.name.replaceAll("™", "(tm) ");
     const firmwareDate = MAGPIE.SHELDEREVO.meta.firmwareDate;
-    const version = MAGPIE.printVersion(MAGPIE.SHELDEREVO.meta.version);
+    const version = MAGPIE.UTILITY.printVersion(MAGPIE.SHELDEREVO.meta.version);
     const copyright = MAGPIE.KEY.COPYRIGHT || "";
     const playerID = localStorage.getItem("playerID");
     const username = localStorage.getItem("playerUsername");

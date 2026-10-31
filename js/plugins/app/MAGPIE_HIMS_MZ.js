@@ -68,14 +68,7 @@ MAGPIE.HIMS.ERASE_WINDOW_H = 210;
 function MAGPIE_HIMS(data) {
   this.initialize(data);
 }
-/**
- *
- * @param {log_data} data
- * @returns {new MAGPIE_LOG}
- */
-function MAGPIE_LOG(data) {
-  this.initialize(data);
-}
+
 //#endregion
 //========================================================================
 /**
@@ -149,12 +142,7 @@ MAGPIE_HIMS.prototype.eraseData = function () {};
 //------------------------------------------------------------------------
 // #region > Logging
 //------------------------------------------------------------------------
-MAGPIE_LOG.prototype.initialize = function (data) {
-  this._firmware = "MAGPIE_LOG";
-  this.ID = Date.now();
-  this.message = String(data?.message);
-  this.level = String(data?.level) || "console";
-};
+
 /**
  *
  * @param {Number} number

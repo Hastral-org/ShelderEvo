@@ -248,11 +248,16 @@ MAGPIE_DBPOOL.prototype.add = function (entry) {
 /**
  * @name
  * @desc
- *
+ * @typedef {MAGPIE_DATABASE} MAGPIE_DATABASE
  */
 //------------------------------------------------------------------------
 // #region > proto
 //------------------------------------------------------------------------
+/**
+ *
+ * @param {*} data
+ * @returns {new MAGPIE_DATABASE}
+ */
 function MAGPIE_DATABASE(data) {
   this.initialize(data);
 }
