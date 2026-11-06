@@ -3,7 +3,7 @@
 //========================================================================
 /*:
  * @target MZ
- * @plugindesc [Tier 2] v0.6.0 SEMZ_main
+ * @plugindesc [Tier 2] v0.6.1 SEMZ_main
  * @author Matheraptor
  * @url https://matheraptor.itch.io/
  *
@@ -48,6 +48,10 @@ var $ShelderEvo = null;
  * @typedef {index} ce_index common event index
  * @typedef {index} state_index
  * @typedef {Number} entityID Date.now() at creation
+ * @typedef {Number} expID
+ * @typedef {Number} keyID
+ * @typedef {Number} symbolID
+ * @typedef {Number} contextID
  * @typedef {Number} skillID
  * @typedef {Number} stateID
  * @typedef {state_index} injury_index

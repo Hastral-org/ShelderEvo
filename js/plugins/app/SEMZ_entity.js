@@ -58,9 +58,13 @@ MAGPIE_ENTITY.prototype.initialize = function (data) {
   this.ID = Number(data?.ID) || now;
   this._firmware = "MAGPIE_ENTITY";
   this.type = Number(data?.type);
-  this.comp = data?.comp || {};
-  this.epoch = now;
-  this.gameday = this._get_gameday();
+  this.comp = MAGPIE_ENTITY._init_comp(data?.comp);
+  this.epoch = Number(data?.epoch) || now;
+  this.gameday = Number(data?.gameday) || this._get_gameday();
+};
+MAGPIE_ENTITY._init_comp = function (comp) {
+  if (!comp || !Array.isArray(comp) || !comp[0]) return new Map();
+  return new Map(comp);
 };
 /**
  *
@@ -478,98 +482,6 @@ MAGPIE_ENTITY.prototype.unspawnEnemy = function () {
 };
 // #endregion
 //------------------------------------------------------------------------
-// #endregion
-//------------------------------------------------------------------------
-/**
- *
- * @desc back to {@link }
- *
- */
-//========================================================================
-// #endregion -
-//========================================================================
-/**
- * @name
- * @desc
- *
- */
-//========================================================================
-// #region - CREATURE
-//========================================================================
-
-MAGPIE_CREATURE.prototype._get_mass = function (options) {
-  const battler = this.battler();
-  if (battler) return battler.def;
-  const base = this.physique().params[SHELDEX.PARAM.MASS];
-};
-MAGPIE_CREATURE.prototype._get_aggro = function (options) {
-  const battler = this.battler();
-  if (battler) return battler.atk;
-  return this.physique().params[SHELDEX.PARAM.AGGRO];
-};
-MAGPIE_CREATURE.prototype._get_dex = function (options) {
-  const battler = this.battler();
-  if (battler) return battler.mdf;
-  return this.physique().params[SHELDEX.PARAM.DEX];
-};
-MAGPIE_CREATURE.prototype._get_sen = function (options) {
-  const battler = this.battler();
-  if (battler) return battler.mat;
-  return this.physique().params[SHELDEX.PARAM.SEN];
-};
-MAGPIE_CREATURE.prototype._get_sta = function (options) {
-  const battler = this.battler();
-  if (battler) return battler.mmp;
-  return this.metabolism().params[SHELDEX.PARAM.END];
-};
-MAGPIE_CREATURE.prototype._get_fit = function (options) {
-  const battler = this.battler();
-  if (battler) return battler.mhp;
-  return this._get_sumStats();
-};
-MAGPIE_CREATURE.prototype._get_sumStats = function () {
-  const mass = this._get_mass();
-  const aggro = this._get_aggro();
-  const dex = this._get_dex();
-  const sen = this._get_sen();
-  return mass + aggro + dex + sen;
-};
-MAGPIE_CREATURE.prototype._get_diet = function (options) {
-  const sum = this._get_sumStats();
-  const sta = this._get_sta();
-  return sta * sum;
-};
-MAGPIE_CREATURE.prototype.initLevel = function () {
-  const ePrefix = this.ePrefix("initLevel");
-  try {
-    const skillCard = this.skillCard();
-    if (!skillCard) throw new Error(`${skillCard} is invalid skillCard`);
-    const gameday = $TIME.gameday;
-    const birthday = this.birthday();
-    if (birthday > gameday)
-      throw new Error(`'${birthday}' is invalid birthday`);
-    const evo = this.evo();
-    const level = Math.ceil((gameday - birthday) / evo);
-    this.comp.level = level;
-    return level;
-  } catch (e) {
-    this.error(ePrefix + e.message, e);
-  }
-};
-MAGPIE_CREATURE.prototype.growthExp = function () {
-  return this.level() * this.evo();
-};
-// #endregion
-//------------------------------------------------------------------------
-/**
- * @name
- * @desc
- *
- */
-//------------------------------------------------------------------------
-// #region > Enemy
-//------------------------------------------------------------------------
-// Game_Enemy.prototype.;
 // #endregion
 //------------------------------------------------------------------------
 /**

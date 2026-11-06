@@ -3,7 +3,7 @@
 //========================================================================
 /*:
  * @target MZ
- * @plugindesc [Tier 0] v0.6.0 MAGPIE_CORE
+ * @plugindesc [Tier 0] v0.6.1 MAGPIE_CORE
  * @author Matheraptor
  * @url https://matheraptor.itch.io/magpie-core
  *
@@ -15,6 +15,9 @@
  * -----------------------------------------------------------------------
  * CHANGELOG
  * -----------------------------------------------------------------------
+ * v 0.6.1 2026 11 06
+ * - switched database system to 'seald-io/nedb'
+ *
  * v0.6.0 2026 10 11
  * - restructure (see Notion 'Brainstorm -same day-')
  *

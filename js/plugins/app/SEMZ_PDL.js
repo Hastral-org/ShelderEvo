@@ -3,7 +3,7 @@
 //========================================================================
 /*:
  * @target MZ
- * @plugindesc [Tier 3] v0.5.1 SEMZ_PDL
+ * @plugindesc [Tier 3] v0.6.1 SEMZ_PDL
  * @author Matheraptor
  * @url https://matheraptor.itch.io/
  *
@@ -18,6 +18,12 @@
  * -----------------------------------------------------------------------
  * CHANGELOG
  * -----------------------------------------------------------------------
+ * v0.6.1 2026 11 06
+ * - initial working build of nedb database system (entity only)
+ *
+ * v0.6.0 2026 10 31
+ * - 0.4.x style integrated database (json) with pools and maps (faulty)
+ *
  * v0.5.1 2026 07 28
  * - full re-build
  *
@@ -50,15 +56,21 @@
 //========================================================================
 var MAGPIE = MAGPIE || {};
 MAGPIE.PDL = {};
-/** @type {MAGPIE_DATABASE} */
+/** @link https://www.npmjs.com/package/@seald-io/nedb */
+const Nedb = require("./js/plugins/app/node_modules/@seald-io/nedb");
+/**
+ *
+ * @typedef {{}} NeDB
+ */
+/** @type {NeDB} */
 var $entity = null;
-/** @type {MAGPIE_DATABASE} */
+/** @type {NeDB} */
 var $exp = null;
-/** @type {MAGPIE_DATABASE} */
+/** @type {NeDB} */
 var $key = null;
-/** @type {MAGPIE_DATABASE} */
+/** @type {NeDB} */
 var $symbol = null;
-/** @type {MAGPIE_DATABASE} */
+/** @type {NeDB} */
 var $context = null;
 //#endregion
 //========================================================================
@@ -91,19 +103,16 @@ class PDL {
 //------------------------------------------------------------------------
 // #region > Obj
 //------------------------------------------------------------------------
-// MAGPIE.PDL._createSave = DataManager.createGameObjects;
-// DataManager.createGameObjects = function () {
-//   MAGPIE.PDL._createSave.call(this);
-//   $entity = new MAGPIE_
-// };
+MAGPIE.PDL._createSave = DataManager.createGameObjects;
+DataManager.createGameObjects = function () {
+  MAGPIE.PDL._createSave.call(this);
+  // $entity = new MAGPIE_
+  MAGPIE_DATABASE.initDB();
+};
 MAGPIE.PDL._setupNewGame = MAGPIE_HIMS.prototype.setupNewGame;
 MAGPIE_HIMS.prototype.setupNewGame = function () {
   MAGPIE.PDL._setupNewGame.call(this);
-  $entity = new MAGPIE_DATABASE({ name: "MAGPIE_ENTITY" });
-  $exp = new MAGPIE_DATABASE({ name: "MAGPIE_EXP" });
-  $key = new MAGPIE_DATABASE({ name: "MAGPIE_KEY" });
-  $symbol = new MAGPIE_DATABASE({ name: "MAGPIE_SYMBOL" });
-  $context = new MAGPIE_DATABASE({ name: "MAGPIE_CONTEXT" });
+  //
 };
 MAGPIE.PDL._makeSave = DataManager.makeSaveContents;
 DataManager.makeSaveContents = function () {
@@ -124,109 +133,7 @@ DataManager.extractSaveContents = function (contents) {
   $symbol = contents.symbol;
   $context = contents.context;
 };
-/**
- *
- * @param {MAGPIE_DATABASE} db
- */
-MAGPIE.PDL.exportDb = function (db) {
-  const ePrefix = "[PDL].exportDb: ";
-  try {
-    const fs = fs || require("fs");
-    const path = path || require("path");
-    const dbPath = path.join(process.cwd(), "save", `${db.name}.magpiedb`);
-    const json = StorageManager.objectToJson(db.prepare());
-    fs.writeFileSync(dbPath, object);
-  } catch (e) {
-    console.error(ePrefix + e.message, e);
-  }
-};
-// #endregion
-//------------------------------------------------------------------------
-/**
- *
- * @desc back to {@link }
- *
- */
-//========================================================================
-// #endregion -
-//========================================================================
-/**
- * @name
- * @desc
- *
- */
-//========================================================================
-// #region - DBPOOL
-//========================================================================
-/**
- * @name
- * @desc
- *
- */
-//------------------------------------------------------------------------
-// #region > proto
-//------------------------------------------------------------------------
-function MAGPIE_DBPOOL() {
-  this.initialize(...arguments);
-}
-MAGPIE_DBPOOL.prototype.initialize = function () {
-  this.isAvailable = true;
-  // this.nextSlot = 0;
-  this.entries = new Map();
-};
-MAGPIE_DBPOOL.prototype.addEntry = function (entry) {
-  const ePrefix = "[DB].addEntry: ";
-  try {
-    const ID = Number(entry?.ID);
-    if (isNaN(ID)) throw new Error(`${ID} is invalid entryID`);
-    this.entries.set(ID, entry);
-    if (this.entries.size >= MAGPIE.PDL.MAX_POOL_SIZE) this.isAvailable = false;
-  } catch (e) {
-    console.error(ePrefix + e.message, e);
-  }
-};
-/**
- *
- * @param {Number} entryID
- * @returns {Object}
- */
-MAGPIE_DBPOOL.prototype.getByID = function (entryID) {
-  return this.entries.get(entryID);
-};
-MAGPIE_DBPOOL.prototype.getByProperty = function (property, value) {
-  const arr = this.toArray();
-  return arr.find((entry) => entry[property] === value);
-};
-MAGPIE_DBPOOL.prototype.filterByProperty = function (property, value) {
-  const arr = this.toArray();
-  return arr.filter((entry) => entry[property] === value);
-};
-MAGPIE_DBPOOL.prototype.searchByName = function (name) {
-  const arr = this.toArray();
-  return arr.filter((entry) => entry?.name.contains(name));
-};
-MAGPIE_DBPOOL.prototype.deleteByID = function (entryID) {
-  return this.entries.delete(entryID);
-};
-MAGPIE_DBPOOL.prototype.toArray = function () {
-  return Array.from(this.entries.values());
-};
-MAGPIE_DBPOOL.prototype.list = function () {
-  return Array.from(this.entries.keys());
-};
-// #endregion
-//------------------------------------------------------------------------
-/**
- * @name
- * @desc
- *
- */
-//------------------------------------------------------------------------
-// #region > seams
-//------------------------------------------------------------------------
-MAGPIE_DBPOOL.prototype.add = function (entry) {
-  return this.addEntry(entry);
-};
+
 // #endregion
 //------------------------------------------------------------------------
 /**
@@ -248,87 +155,153 @@ MAGPIE_DBPOOL.prototype.add = function (entry) {
 /**
  * @name
  * @desc
- * @typedef {MAGPIE_DATABASE} MAGPIE_DATABASE
+ *
  */
 //------------------------------------------------------------------------
 // #region > proto
 //------------------------------------------------------------------------
+class MAGPIE_DATABASE {}
+
+// #endregion
+//------------------------------------------------------------------------
 /**
+ * @name
+ * @desc
  *
- * @param {*} data
- * @returns {new MAGPIE_DATABASE}
  */
-function MAGPIE_DATABASE(data) {
-  this.initialize(data);
-}
-MAGPIE_DATABASE.prototype.initialize = function (data) {
-  this.name = String(data?.name);
-  this._totalSize = 0;
-  this.nextPool = 0;
-  this.pools = [new MAGPIE_DBPOOL()];
-  if (data?.contents) setTimeout(() => this.import(data.contents), 300);
-};
-MAGPIE_DATABASE.prototype.import = function (contents) {
-  const ePrefix = "[DB].import: ";
-  try {
-    const list = [];
-    for (const object of contents) {
-      list.push(this.add(i));
-    }
-    return list;
-  } catch (e) {
-    console.error(ePrefix + e.message, e);
-  }
-};
-MAGPIE_DATABASE.prototype.export = function () {
-  const ePrefix = "[DB].export: ";
-  try {
-    const result = [];
-    for (const pool of this.pools) {
-      pool.toArray().forEach((e) => result.push(e));
-    }
-    return result;
-  } catch (e) {
-    console.error(ePrefix + e.message, e);
-  }
-};
-MAGPIE_DATABASE.prototype.prepare = function () {
-  const ePrefix = "[DB].prepare: ";
-  try {
-    const pools = [];
-    for (const pool of this.pools) {
-      const entries = Array.from(pool.entries.values());
-      pools.push({ isAvailable: pool.isAvailable, entries: entries });
-    }
-    return {
-      name: this.name,
-      nextPool: this.nextPool,
-      pools: pools,
-    };
-  } catch (e) {
-    console.error(ePrefix + e.message, e);
-  }
+//------------------------------------------------------------------------
+// #region > NeDB
+//------------------------------------------------------------------------
+MAGPIE_DATABASE.initDB = function () {
+  const path = require("path");
+  const baseSavePath = process.cwd();
+  const saveFolder = path.join(baseSavePath, "save");
+  $entity = new Nedb({
+    filename: path.join(saveFolder, "entities.db"),
+    autoload: true,
+  });
+  $exp = new Nedb({
+    filename: path.join(saveFolder, "exps.db"),
+    autoload: true,
+  });
+  $key = new Nedb({
+    filename: path.join(saveFolder, "keys.db"),
+    autoload: true,
+  });
+  $symbol = new Nedb({
+    filename: path.join(saveFolder, "symbols.db"),
+    autoload: true,
+  });
+  const interval = 5 * 60 * 1000;
+  const autoCompaction = (db) => {
+    db.persistence.setAutocompactionInterval(interval);
+  };
+  autoCompaction($entity);
+  autoCompaction($exp);
+  autoCompaction($key);
+  autoCompaction($symbol);
+  console.log(
+    `[MAGPIE_DATABASE].initDB: db files initialized at '${saveFolder}'`,
+  );
 };
 /**
  *
+ * @param {Nedb} db
+ * @param {*} entry
+ * @returns {Promise<*>}
+ * @audit-ok db stringify
+ */
+MAGPIE_DATABASE.insert = function (db, entry) {
+  return new Promise((resolve, reject) => {
+    db.insert(entry, (err, newDoc) => (err ? reject(err) : resolve(newDoc)));
+  });
+};
+/**
+ *
+ * @param {Nedb} db
+ * @param {{}} query
+ * @returns {Promise<{}[]>}
+ * @audit-ok db rehydrate
+ */
+MAGPIE_DATABASE.find = function (db, query) {
+  return new Promise((resolve, reject) => {
+    db.find(query, (err, docs) => (err ? reject(err) : resolve(docs)));
+  });
+};
+/**
+ *
+ * @param {Nedb} db
+ * @param {{}} query
+ * @returns {Promise<{}>}
+ */
+MAGPIE_DATABASE.findOne = function (db, query) {
+  return new Promise((resolve, reject) => {
+    db.findOne(query, (err, doc) => (err ? reject(err) : resolve(doc)));
+  });
+};
+/**
+ *
+ * @param {Nedb} db
+ * @param {{}} query
+ * @param {{}} updateQuery modification operators ($set, $inc, $push)
+ * - $set: overwrites specific fields without modifying the rest of the object
+ * - $inc: increments or decrements a numeric value directly
+ * - $push: appends an item into an array field
  * @param {{
- * name: String,
- * nextPool: Number,
- * pools: Object[]
- * }} db
- * @returns
+ * multi: Boolean,
+ * upsert: Boolean,
+ * returnUpdatedDocs: Boolean
+ * }} options update options
+ * - upsert: when true, if none exists, create new one with query params
+ * - returnUpdatedDocs: when true, returns the array with the mod'ed docs,
+ * else it returns the amount modified
+ * @returns {Promise<Number>}
  */
-MAGPIE_DATABASE.rehydrate = function (db) {
-  const ePrefix = "[DB].rehydrate: ";
-  try {
-    return new MAGPIE_DATABASE({
-      name: db.name,
-      nextPool: db.nextPool,
-      pools: db.pools,
+MAGPIE_DATABASE.update = function (db, query, updateQuery, options = {}) {
+  return new Promise((resolve, reject) => {
+    db.update(query, updateQuery, options, (err, numAffected) =>
+      err ? reject(err) : resolve(numAffected),
+    );
+  });
+};
+MAGPIE_DATABASE.replace = function (db, query, entry) {
+  return new Promise((resolve, reject) => {
+    db.update(query, entry, (err, numAffected) =>
+      err ? reject(err) : resolve(numAffected),
+    );
+  });
+};
+/**
+ *
+ * @param {Nedb} db
+ * @param {{}} query
+ * @param {Boolean} multi if true, deletes all matching
+ * @returns {Promise<Number>}
+ */
+MAGPIE_DATABASE.remove = function (db, query, multi = false) {
+  return new Promise((resolve, reject) => {
+    db.remove(query, { multi: multi }, (err, numRemoved) =>
+      err ? reject(err) : resolve(numRemoved),
+    );
+  });
+};
+MAGPIE_DATABASE.clear = function (db) {
+  return new Promise((resolve, reject) => {
+    db.remove({}, { multi: true }, (err, numRemoved) => {
+      err ? reject(err) : resolve(numRemoved);
     });
-  } catch (e) {
-    console.error(ePrefix + e.message, e);
-  }
+  });
+};
+MAGPIE_DATABASE.compact = function (db) {
+  db.persistence.compactDatafile();
+};
+MAGPIE_DATABASE.reset = async function (db) {
+  result = await MAGPIE_DATABASE.clear(db);
+  console.log(`[DATABASE].reset: ${Number(result)} entries cleared.`);
+  MAGPIE_DATABASE.compact(db);
+};
+MAGPIE_DATABASE.count = async function (db) {
+  return await db.countAsync({});
 };
 // #endregion
 //------------------------------------------------------------------------
@@ -338,150 +311,134 @@ MAGPIE_DATABASE.rehydrate = function (db) {
  *
  */
 //------------------------------------------------------------------------
-// #region > set
+// #region > entities
 //------------------------------------------------------------------------
-MAGPIE_DATABASE.prototype.set = function (entry) {
-  const ePrefix = "[DB].set: ";
-  try {
-    const entryID = Number(entry?.ID);
-    if (isNaN(entryID)) throw new Error(`${entryID} is invalid entryID`);
-    const nextPool = this.isPoolAvailable() ? this.getPool() : this.findPool();
-    nextPool.add(entry);
-    this._totalSize++;
-  } catch (e) {
-    console.error(ePrefix + e.message, e);
-  }
+/**
+ *
+ * @param {*} query
+ * @returns {MAGPIE_ENTITY}
+ */
+MAGPIE_DATABASE._get_entity = async function (query) {
+  const blob = await MAGPIE_DATABASE.findOne($entity, query);
+  return MAGPIE_DATABASE._entity_reviver(blob);
+};
+MAGPIE_DATABASE._getByID_entity = async function (entityID) {
+  return await MAGPIE_DATABASE._get_entity({ _id: entityID });
 };
 /**
  *
- * @param {Number} entryID
- * @param {Number} poolIndex
- * @returns {Object}
+ * @param {MAGPIE_ENTITY} entity
+ * @returns {*}
  */
-MAGPIE_DATABASE.prototype.getByID = function (entryID, poolIndex = NaN) {
-  const ePrefix = "[DB].getByID: ";
-  try {
-    if (isNaN(entryID)) throw new Error(`${entryID} is invalid entryID`);
-    if (!isNaN(poolIndex)) return this.pools[poolIndex].getByID(entryID);
-    for (const pool of this.pools) {
-      const entry = pool.getByID(entry);
-      if (entry) return entry;
-    }
-    throw new Error(`unable to find [ENTRY-${entryID}]`);
-  } catch (e) {
-    console.error(ePrefix + e.message, e);
-  }
+MAGPIE_DATABASE._set_entity = async function (entity) {
+  const blob = MAGPIE_DATABASE._entity_replacer(entity);
+  return await MAGPIE_DATABASE.insert($entity, blob);
 };
 /**
  *
- * @param {{
- * poolIndex: Number,
- * property: String,
- * value: any
- * }} options
- * @returns {Object}
+ * @param {MAGPIE_ENTITY} entity
+ * @returns {*}
  */
-MAGPIE_DATABASE.prototype.getByProperty = function (options) {
-  const ePrefix = "[DB].getByProperty: ";
-  try {
-    const property = String(options?.property);
-    const poolIndex = Number(options?.poolIndex);
-    const value = options?.value;
-    if (!property) throw new Error(`${property} is invalid search property`);
-    if (!value) throw new Error(`${value} is invalid search value`);
-    if (!isNaN(poolIndex))
-      return this.pools[poolIndex].getByProperty(property, value);
-    for (const pool of this.pools) {
-      const entry = pool.getByProperty(property, value);
-      if (entry) return entry;
-    }
-    throw new Error(`no match for entry.${property} === ${value}`);
-  } catch (e) {
-    console.error(ePrefix + e.message, e);
-  }
+MAGPIE_DATABASE._reset_entity = async function (entity) {
+  const blob = MAGPIE_DATABASE._entity_replacer(entity);
+  return await MAGPIE_DATABASE.update($entity, { _id: entity.ID }, blob);
 };
 /**
  *
- * @param {{
- * poolIndex: Number,
- * property: String,
- * value: any
- * }} options
- * @returns {Object[]}
+ * @param {MAGPIE_ENTITY} entity
+ * @returns
  */
-MAGPIE_DATABASE.prototype.filterByProperty = function (options) {
-  const ePrefix = "[DB].filterByProperty: ";
-  try {
-    const property = String(options?.property);
-    const poolIndex = Number(options?.poolIndex);
-    const value = options?.value;
-    if (!property) throw new Error(`${property} is invalid filter property`);
-    if (!value) throw new Error(`${value} is invalid filter value`);
-    if (!isNaN(poolIndex))
-      return this.pools[poolIndex].filterByProperty(property, value);
-    const results = [];
-    for (const pool of this.pools) {
-      const entries = pool.filterByProperty(property, value);
-      if (Array.isArray(entries) && entries.length > 0)
-        results.push(...entries);
-    }
-    return results;
-  } catch (e) {
-    console.error(ePrefix + e.message, e);
-  }
+MAGPIE_DATABASE._entity_replacer = function (entity) {
+  return {
+    _id: entity.ID,
+    type: Number(entity.type),
+    comp: Array.from(entity.comp.entries()),
+    epoch: Number(entity.epoch),
+    gameday: Number(entity.gameday),
+  };
 };
 /**
  *
- * @param {String} name
- * @returns {Object[]}
+ * @param {*} blob
+ * @returns {MAGPIE_ENTITY}
  */
-MAGPIE_DATABASE.prototype.searchByName = function (name) {
-  const ePrefix = "[DB].searchByName: ";
-  try {
-    const results = [];
-    for (const pool of this.pools) {
-      const arr = pool.searchByName(name);
-      if (Array.isArray(arr) && arr.length > 0) results.push(...arr);
-    }
-    return results;
-  } catch (e) {
-    console.error(ePrefix + e.message, e);
-  }
+MAGPIE_DATABASE._entity_reviver = function (blob) {
+  return new MAGPIE_ENTITY({
+    ID: blob._id,
+    type: blob.type,
+    comp: blob.comp,
+    epoch: blob.epoch,
+    gameday: blob.gameday,
+  });
+};
+// #endregion
+//------------------------------------------------------------------------
+/**
+ *
+ * @desc back to {@link }
+ *
+ */
+//========================================================================
+// #endregion -
+//========================================================================
+/**
+ * @name
+ * @desc
+ *
+ */
+//========================================================================
+// #region - HIVE
+//========================================================================
+class HIVE {}
+/**
+ * @name
+ * @desc
+ * @typedef {{
+ * layerID: Number,
+ * slot: Number,
+ * target: Number,
+ * retain: Boolean
+ * }} hive_registry
+ */
+//------------------------------------------------------------------------
+// #region > class
+//------------------------------------------------------------------------
+/** @type {hive_registry} */
+HIVE.registry = new Map();
+
+// #endregion
+//------------------------------------------------------------------------
+/**
+ * @name
+ * @desc
+ *
+ */
+//------------------------------------------------------------------------
+// #region > get
+//------------------------------------------------------------------------
+/**
+ *
+ * @param {entityID} entityID
+ * @returns {MAGPIE_ENTITY}
+ */
+HIVE.getEntity = function (entityID) {
+  return $entity.getByID(entityID);
 };
 /**
  *
- * @param {Number} index
- * @returns {MAGPIE_DBPOOL}
+ * @param {expID} expID
+ * @returns {MAGPIE_EXP}
  */
-MAGPIE_DATABASE.prototype.getPool = function (index) {
-  if (!index) index = this.nextPool;
-  return this.pools[index];
+HIVE.getExp = function (expID) {
+  return $exp.getByID(expID);
 };
 /**
  *
- * @returns {MAGPIE_DBPOOL}
+ * @param {keyID} keyID
+ * @returns {MAGPIE_KEY}
  */
-MAGPIE_DATABASE.prototype.findPool = function () {
-  const freePool = this.pools.find((pool) => pool.isAvailable);
-  return freePool || this.newPool();
-};
-/**
- *
- * @returns {new MAGPIE_DBPOOL}
- */
-MAGPIE_DATABASE.prototype.newPool = function () {
-  this.pools.push(new MAGPIE_DBPOOL());
-  this.nextPool = this.pools.length - 1;
-  return this.pools[this.nextPool];
-};
-/**
- *
- * @param {Number} index
- * @returns {Boolean}
- */
-MAGPIE_DATABASE.prototype.isPoolAvailable = function (index) {
-  if (!index) index = this.nextPool;
-  return this.pools[index]?.isAvailable;
+HIVE.getKey = function (keyID) {
+  return $key.getByID(keyID);
 };
 // #endregion
 //------------------------------------------------------------------------
