@@ -3,7 +3,7 @@
 //========================================================================
 /*:
  * @target MZ
- * @plugindesc [Tier 2] v0.6.1 SEMZ_main
+ * @plugindesc [Tier 2] v0.6.2 SEMZ_main
  * @author Matheraptor
  * @url https://matheraptor.itch.io/
  *
@@ -21,7 +21,7 @@
 //========================================================================
 //#region - INDEX
 //========================================================================
-var MAGPIE = MAGPIE || {};
+// var MAGPIE = MAGPIE || {};
 MAGPIE.SHELDEREVO = {};
 MAGPIE.SHELDEREVO.meta = {
   name: MAGPIE.meta.name + " Shelder Evolution™",
@@ -343,16 +343,23 @@ SHELDEX.CREATURE_SEXES = {
 //------------------------------------------------------------------------
 // #region > Start
 //------------------------------------------------------------------------
-MAGPIE.SHELDEREVO._setupNewGame = MAGPIE_HIMS.prototype.setupNewGame;
-MAGPIE_HIMS.prototype.setupNewGame = function () {
-  MAGPIE.SHELDEREVO._setupNewGame.call(this);
+MAGPIE.SHELDEREVO._newGame = MAGPIE_HIMS.prototype.newGame;
+MAGPIE_HIMS.prototype.newGame = function () {
+  MAGPIE.SHELDEREVO._newGame.call(this);
   MAGPIE.SHELDEREVO.newGame();
 };
-MAGPIE.SHELDEREVO.newGame = function () {
+MAGPIE.SHELDEREVO.newGame = async function () {
+  const prefix = "[SHELDEREVO].setupNewGame";
+  console.log(`${prefix}...`);
   $ShelderEvo = new MAGPIE_HIMS({
     name: MAGPIE.SHELDEREVO.meta.name,
     firmwareName: "MAGPIE_HIMS_MZ",
   });
+  await MAGPIE.SHELDEREVO._reboot_db();
+  console.log(`${prefix} completed.`);
+};
+MAGPIE.SHELDEREVO._reboot_db = async function () {
+  return false;
 };
 // #endregion
 //------------------------------------------------------------------------

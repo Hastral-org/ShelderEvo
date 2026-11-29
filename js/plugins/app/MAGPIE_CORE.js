@@ -3,7 +3,7 @@
 //========================================================================
 /*:
  * @target MZ
- * @plugindesc [Tier 0] v0.6.1 MAGPIE_CORE
+ * @plugindesc [Tier 0] v0.6.2 MAGPIE_CORE
  * @author Matheraptor
  * @url https://matheraptor.itch.io/magpie-core
  *
@@ -15,6 +15,9 @@
  * -----------------------------------------------------------------------
  * CHANGELOG
  * -----------------------------------------------------------------------
+ * v 0.6.2 2026 11 29
+ * - added debug
+ *
  * v 0.6.1 2026 11 06
  * - switched database system to 'seald-io/nedb'
  *
@@ -29,7 +32,7 @@
 /**
  * @namespace MAGPIE
  * @author Matheraptor
- * @version 0.6.0
+ * @version 0.6.2
  * @desc
  */
 //========================================================================
@@ -39,9 +42,9 @@ var MAGPIE = {};
 MAGPIE.meta = {
   name: "M.A.G.P.I.E.™",
   desc: "(M)odular (A)lgorithmic (G)eneral-(P)urpose (I)ntelligence (E)ngine ™",
-  version: [0, 6, 0],
+  version: [0, 6, 2],
   firmwareName: "MAGPIE",
-  firmwareDate: "20261011",
+  firmwareDate: "20261129",
 };
 //#endregion
 //========================================================================
@@ -108,11 +111,11 @@ MAGPIE.UTILITY.pad0 = function (number, length = 2) {
  * @option {millisecond: true} to include both seconds and milliseconds
  * @option {date: true} to only include the date and not the time
  *
- * @param {Date} date
  * @param {date_options} options
+ * @param {Date} date
  * @returns {String}
  */
-MAGPIE.UTILITY.CTZ = function (date, options = {}) {
+MAGPIE.UTILITY.CTZ = function (options = {}, date) {
   if (!date || !(date instanceof Date)) date = new Date();
   /** @type {Date} */
   const now = date;
@@ -140,7 +143,7 @@ MAGPIE.UTILITY.CTZ = function (date, options = {}) {
     month = "";
     day = "";
   }
-  return year + month + day + minute + second + millisecond;
+  return year + month + day + hour + minute + second + millisecond;
 };
 /**
  * @typedef {String} CTZD YYYYMMDD
@@ -216,9 +219,17 @@ function MAGPIE_LOG(data) {
 MAGPIE_LOG.console = new Map();
 /** @type {Map<CTZF, MAGPIE_LOG>} */
 MAGPIE_LOG.error = new Map();
+/**
+ *
+ * @returns {CTZF} [CTZF]
+ */
 MAGPIE_LOG.logTime = function () {
   return `[${MAGPIE.UTILITY.CTZF()}Z]`;
 };
+/**
+ *
+ * @returns {CTZ} [CTZ]
+ */
 MAGPIE_LOG.consoleTime = function () {
   return `[${MAGPIE.UTILITY.CTZ()}Z]`;
 };
@@ -273,7 +284,7 @@ MAGPIE.log = function (message, prefix = "console", logToC = true, e = null) {
   try {
     const date = MAGPIE.UTILITY.CTZD();
     const logTime = MAGPIE_LOG.logTime();
-    const consoleTime = MAGPIE_LOG.consoleTime();
+    // const consoleTime = MAGPIE_LOG.consoleTime();
     const log =
       typeof message === "object" ? JSON.stringify(message, null, 2) : message;
     if (typeof prefix === "string") {
@@ -282,7 +293,7 @@ MAGPIE.log = function (message, prefix = "console", logToC = true, e = null) {
       const level = prefix.toUpperCase();
       const payload = `${timestamp} [${level}] ${message}`;
       const fs = require("fs");
-      fs.appendFileSync(filename, message + "\n", "utf-8");
+      fs.appendFileSync(filename, payload + "\n", "utf-8");
       MAGPIE_LOG.add(timestamp, level, message);
       if (logToC)
         prefix === "error" ? console.error(payload, e) : console.log(payload);

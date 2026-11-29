@@ -251,20 +251,22 @@ Game_System.prototype.initialize = function () {
   MAGPIE.HIMS._GameSystem_init.call(this);
   //@todo gameSystem init
 };
-MAGPIE.HIMS._setupNewGame = DataManager.setupNewGame;
-DataManager.setupNewGame = function () {
-  MAGPIE.HIMS._setupNewGame.call(this);
-  $HIMS.setupNewGame();
-};
-MAGPIE_HIMS.prototype.setupNewGame = function () {
+// MAGPIE.HIMS._setupNewGame = DataManager.setupNewGame;
+// DataManager.setupNewGame = function () {
+//   MAGPIE.HIMS._setupNewGame.call(this);
+//   $HIMS.setupNewGame();
+// };
+MAGPIE_HIMS.prototype.newGame = function () {
   this.start();
 };
 MAGPIE_HIMS.prototype.start = function () {
-  const ePrefix = "[HIMS].start: ";
+  const ePrefix = "[HIMS].start";
   try {
+    console.log(`${ePrefix}...`);
     //@todo playerSlots
+    console.log(`${ePrefix} completed.`);
   } catch (e) {
-    this.error(ePrefix + e.message, e);
+    this.error(`${ePrefix}: ${e.message}`, e);
   }
 };
 // #endregion

@@ -3,7 +3,7 @@
 //========================================================================
 /*:
  * @target MZ
- * @plugindesc [Tier 4] v0.6.0 SEMZ_entity
+ * @plugindesc [Tier 4] v0.6.2 SEMZ_entity
  * @author Matheraptor
  * @url https://matheraptor.itch.io/
  *
@@ -18,7 +18,7 @@
 //========================================================================
 //#region - INDEX
 //========================================================================
-var MAGPIE = MAGPIE || {};
+// var MAGPIE = MAGPIE || {};
 MAGPIE.ENTITY = {};
 
 //#endregion
@@ -31,7 +31,9 @@ MAGPIE.ENTITY = {};
  * @typedef {{
  * ID: Number,
  * type: Number,
- * comp: {}
+ * comp: {},
+ * epoch: Number,
+ * gameday: Number,
  * }} entity_data
  *
  */
@@ -46,12 +48,35 @@ MAGPIE.ENTITY = {};
 //------------------------------------------------------------------------
 // #region > Proto
 //------------------------------------------------------------------------
+/**
+ *
+ * @param {{
+ * ID: Number,
+ * type: Number,
+ * comp: {},
+ * epoch: Number,
+ * gameday: Number
+ * }} data
+ * @returns {new MAGPIE_ENTITY}
+ */
 function MAGPIE_ENTITY(data) {
   this.initialize(data);
 }
 /**
+ *
+ * @param {String} label
+ * @param {Error} error
+ * @param {entityID} entityID
+ */
+MAGPIE_ENTITY.error = function (label, error, entityID = NaN) {
+  const id = Number(entityID) ? `-${entityID}` : "";
+  const message = `[ENTITY${id}]._${label}: `;
+  MAGPIE.error(message, error, true, false);
+};
+/**
  * @typedef {Number} entityID
- * @param {*} data
+ * @param {entity_data} data
+ * @returns {new MAGPIE_ENTITY}
  */
 MAGPIE_ENTITY.prototype.initialize = function (data) {
   const now = Date.now();
@@ -61,6 +86,25 @@ MAGPIE_ENTITY.prototype.initialize = function (data) {
   this.comp = MAGPIE_ENTITY._init_comp(data?.comp);
   this.epoch = Number(data?.epoch) || now;
   this.gameday = Number(data?.gameday) || this._get_gameday();
+};
+/**
+ *
+ * @returns {Boolean}
+ */
+MAGPIE_ENTITY.prototype.isValidEntity = function () {
+  try {
+    if (!Number(this.ID)) throw new Error(`${this.ID} is invalid ID. `);
+    if (isNaN(this.type)) throw new Error(`${this.type} is invalid type. `);
+    if (Object.prototype.toString.call(this.comp) !== "[object Map]")
+      throw new Error(`${this.comp} is invalid components. `);
+    if (!Number(this.epoch))
+      throw new Error(`${this.epoch} is invalid epoch. `);
+    if (isNaN(this.gameday))
+      throw new Error(`${this.gameday} is invalid gameday. `);
+    return true;
+  } catch (e) {
+    this.error(this.ePrefix("isValidEntity") + e.message, e);
+  }
 };
 MAGPIE_ENTITY._init_comp = function (comp) {
   if (!comp || !Array.isArray(comp) || !comp[0]) return new Map();
@@ -75,9 +119,19 @@ MAGPIE_ENTITY._init_comp = function (comp) {
 MAGPIE_ENTITY.prototype.log = function (message, level, logToConsole) {
   MAGPIE_HIMS.prototype.log({ message, level, logToConsole });
 };
+/**
+ *
+ * @param {String} message
+ * @param {Error} error
+ */
 MAGPIE_ENTITY.prototype.error = function (message, error) {
   MAGPIE.error(message, error, true, false);
 };
+/**
+ *
+ * @param {String} funcName
+ * @returns {String}
+ */
 MAGPIE_ENTITY.prototype.ePrefix = function (funcName) {
   return `[ENTITY-${this.ID}].${funcName}: `;
 };
@@ -167,7 +221,7 @@ MAGPIE_ENTITY.prototype._get_gameday = function () {
 /**
  * @name
  * @desc
- * @todo convert all CREATURE func to ENTITY
+ *
  * @typedef {{
  * ID: Number,
  * name: String,
@@ -347,7 +401,6 @@ MAGPIE_ENTITY.prototype.initLevel = function () {
  * @param {entity_data} data
  */
 MAGPIE_ENTITY.spawnCreature = function (data) {
-  const ePrefix = this.ePrefix("spawnCreature");
   try {
     const speciesID = Number(data?.type);
     const isSpecies = !!$dataSkills[speciesID];
@@ -358,7 +411,7 @@ MAGPIE_ENTITY.spawnCreature = function (data) {
     if (actorId) creature.setupActor(actorId);
     return creature;
   } catch (e) {
-    this.error(ePrefix + e.message, e);
+    this.error("spawnCreature", e);
   }
 };
 /**
