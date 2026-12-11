@@ -1,0 +1,158 @@
+[
+    {
+        "meta": "Game_Star",
+        "name": "Shel",
+        "mass": 0.931,
+        "orbit": {
+            "SMA": null
+        },
+        "radius": 0.944,
+        "regions": [],
+        "type": "star"
+    },
+    {
+        "meta": "Game_Planet",
+        "name": "Solastra",
+        "orbit": {
+            "SMA": 0.24
+        },
+        "regions": [],
+        "type": "planet"
+    },
+    {
+        "meta": "Game_Planet",
+        "name": "Halos",
+        "orbit": {
+            "SMA": 0.54
+        },
+        "regions": [],
+        "type": "planet"
+    },
+    {
+        "meta": "Game_Planet",
+        "name": "Shelder",
+        "atmosphere": {
+            "composition": {
+                "oxygen": 20.99,
+                "carbonDioxide": 0.04,
+                "argon": 0.93,
+                "nitrogen": 78.04
+            },
+            "pressure": 1,
+            "density": 1.221,
+            "cells": [
+                [
+                    0,
+                    30
+                ],
+                [
+                    30,
+                    60
+                ],
+                [
+                    60,
+                    90
+                ]
+            ]
+        },
+        "axialTilt": 23.44,
+        "mass": 0.988,
+        "orbit": {
+            "SMA": 0.8413499731717773,
+            "ecc": 0.01609,
+            "inc": 0,
+            "direction": true,
+            "period": 292.119
+        },
+        "radius": 6328,
+        "rotationPeriod": 23.9334,
+        "regions": [
+            {
+                "meta": "Game_Region",
+                "_name": "South West Primeria",
+                "_territories": [],
+                "@": "Game_Region"
+            }
+        ],
+        "type": "planet",
+        "moons": [
+            {
+                "meta": "Game_Moon",
+                "name": "Shelyn",
+                "mass": 1,
+                "orbit": {
+                    "SMA": 0.002246007903907953,
+                    "inc": 2.23,
+                    "direction": true,
+                    "period": 24.305
+                },
+                "radius": 1737,
+                "regions": [],
+                "type": "moon"
+            }
+        ]
+    },
+    {
+        "meta": "Game_Planet",
+        "name": "Ignis",
+        "orbit": {
+            "SMA": 1.44
+        },
+        "regions": [],
+        "type": "planet"
+    },
+    {
+        "meta": "Game_AsteroidBelt",
+        "name": "Shel Asteroid Belt",
+        "orbit": {
+            "SMA": 2.64
+        },
+        "type": "celestial"
+    },
+    {
+        "meta": "Game_Planet",
+        "name": "Olympus",
+        "orbit": {
+            "SMA": 5.04
+        },
+        "regions": [],
+        "type": "planet"
+    },
+    {
+        "meta": "Game_Planet",
+        "name": "Sarquola",
+        "orbit": {
+            "SMA": 9.84
+        },
+        "regions": [],
+        "type": "planet"
+    },
+    {
+        "meta": "Game_Planet",
+        "name": "Cryona",
+        "orbit": {
+            "SMA": 38.64
+        },
+        "regions": [],
+        "type": "planet"
+    },
+    {
+        "meta": "Game_KuiperBelt",
+        "name": "Shel Kuiper Belt",
+        "orbit": {
+            "SMA": 50.63
+        },
+        "type": "celestial",
+        "celestials": [
+            {
+                "meta": "Game_Planet",
+                "name": "Ixion",
+                "orbit": {
+                    "SMA": 50.63
+                },
+                "regions": [],
+                "type": "planet"
+            }
+        ]
+    }
+]

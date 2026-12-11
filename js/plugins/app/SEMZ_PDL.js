@@ -1329,6 +1329,69 @@ HIVE._unload_symbol = async function (symbolID) {
  *
  */
 //========================================================================
+// #region - DATA
+//========================================================================
+/**
+ * @name
+ * @desc
+ *
+ */
+//------------------------------------------------------------------------
+// #region > Skill
+//------------------------------------------------------------------------
+PDL._import_Notion_table = function (filename) {
+  const prefix = "[PDL]._import_Notion_table: ";
+  try {
+    const fs = require("fs");
+    const filepath = process.cwd() + "/data/" + filename;
+    if (!filename || fs.existsSync(filepath))
+      throw new Error("invalid filename");
+    const rawData = fs.readFileSync(filepath, "utf8");
+    if (!rawData) throw new Error(`invalid data at '${filepath}'`);
+    const data = JSON.parse(rawData);
+    if (!Array.isArray(data)) throw new Error(`${data} is invalid data array`);
+    for (const record of data) {
+      try {
+        PDL._prime_speciesSkill(record?.skillId, record);
+      } catch (e) {
+        console.error(prefix + e.message, e);
+      }
+    }
+  } catch (e) {
+    PDL.error(prefix, e);
+  }
+};
+PDL._prime_speciesSkill = function (skillId, data) {
+  const ePrefix = "[PDL]._init_species: ";
+  try {
+    if (!Number(skillId)) throw new Error(`${skillId} is invalid skill ID. `);
+    if (!data) throw new Error(`missing data. `);
+    const species = $dataSkills[skillId];
+    console.log(ePrefix + `processing skill[${skillId}]...`);
+    for (const prop in Object.keys(data)) {
+      if (prop === "skillId") continue;
+      species.meta[prop] = String(data[prop]);
+    }
+  } catch (e) {
+    PDL.error(ePrefix, e);
+  }
+};
+// #endregion
+//------------------------------------------------------------------------
+/**
+ *
+ * @desc back to {@link }
+ *
+ */
+//========================================================================
+// #endregion -
+//========================================================================
+/**
+ * @name
+ * @desc
+ *
+ */
+//========================================================================
 // #region - START
 //========================================================================
 // MAGPIE_DATABASE._reboot_db = MAGPIE.SHELDEREVO._reboot_db;

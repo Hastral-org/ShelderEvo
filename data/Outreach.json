@@ -1,0 +1,26 @@
+{
+    "CHAPTER": [
+        null,
+        {
+            "super": [
+                {
+                    "data": {
+                        "fields": [
+                            "Planet:",
+                            "type:",
+                            "Star-system:",
+                            "Position"
+                        ],
+                        "values": [
+                            "Shelder",
+                            "terrestrial/atmospheric",
+                            "Shel",
+                            "3rd/goldie-locks zone"
+                        ],
+                        "fade": true
+                    }
+                }
+            ]
+        }
+    ]
+}
