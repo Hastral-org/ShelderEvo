@@ -13,8 +13,9 @@ const dataPath = path.join(projectRoot, "data", "Skills_test.json");
 const droppedFilepath = process.argv[2];
 
 const creatureTableName = "creature";
-const traitTableName = "trait";
+const traitTableName = "skills database";
 
+const skillMessageType = 1;
 const skillIdColumn = "skillId";
 const creatureTable = {
   name: "name",
@@ -148,10 +149,10 @@ function main() {
  * MASS: Number,
  * diet: Number,
  * EVO: Number
- * }} record
+ * }} speciesRecord
  * @param {{}[]} data
  * @param {Number} skillId
- * @param {record} record
+ * @param {speciesRecord} record
  */
 function processSpeciesMeta(data, skillId, record) {
   const prefix = `[TOOL|NOTION_SKILLS].processSpeciesMeta[${skillId}]: `;
@@ -238,7 +239,7 @@ function skillIdFromCardName(string) {
   if (!string || !string.includes("]")) return 0;
   return Number(string.slice(1, string.indexOf("]")));
 }
-function skillIdColumn(row) {
+function getSkillIdColumn(row) {
   return parseInt(row[skillIdColumn], 10);
 }
 function processCreatureDatabase(records, data) {
@@ -261,7 +262,7 @@ function processSpecies(records, data) {
       count++;
       try {
         //Look up specific ID column from Notion
-        const skillId = skillIdColumn(row);
+        const skillId = getSkillIdColumn(row);
         if (isNaN(skillId)) continue;
         //Explicit mapping zone
         //adjust the strings inside row["..."] to match columns
@@ -323,7 +324,7 @@ function processClades(records, data) {
     for (const row of clades) {
       count++;
       try {
-        const skillId = skillIdColumn(row);
+        const skillId = getSkillIdColumn(row);
         if (isNaN(skillId)) continue;
         const record = {
           skillId: skillId,
@@ -395,10 +396,239 @@ function processCreatures(records, data) {
 function processTraits(records, data) {
   const prefix = "[TOOL|NOTION_SKILLS].processTraits: ";
   try {
-    //
+    const traits = records.filter(
+      (row) => row[skillTable.meta.status] === skillTable.meta.stati.ready,
+    );
+    let editedData = 0;
+    let count = -1;
+    for (const row of traits) {
+      count++;
+      try {
+        const skillId = getSkillIdColumn(row);
+        if (isNaN(skillId)) continue;
+        const skill = processSkillSchema(data, skillId, row);
+        if (!!skill) editedData++;
+      } catch (e) {
+        console.error(prefix + e.message, e);
+      }
+    }
+    fs.writeFileSync(dataPath, JSON.stringify(data, null, 1), "utf8");
+    console.log(prefix + `${editedData} records edited at ${dataPath}`);
   } catch (e) {
     console.error(prefix + e.message, e);
   }
 }
+
+/**
+ *
+ *
+ *
+ * @typedef {{
+ * id: Number,
+ * animationId: Number,
+ * damage: {
+ * critical: Boolean,
+ * elementId: Number,
+ * formula: String,
+ * type: Number,
+ * variance: Number,
+ * },
+ * description: String,
+ * effects: {
+ * code: Number,
+ * dataId: Number,
+ * value1: Number,
+ * value2: Number
+ * }[],
+ * hitType: Number,
+ * iconIndex: Number,
+ * message1: String,
+ * message2: String,
+ * mpCost: Number,
+ * name: String,
+ * note: String,
+ * occasion: Number,
+ * repeats: Number,
+ * requiredWtypeId1: Number,
+ * requiredWtypeId2: Number,
+ * scope: Number,
+ * speed: Number,
+ * stypeId: Number,
+ * successRate: Number,
+ * tpCost: Number,
+ * tpGain: Number,
+ * messageType: Number
+ * }} skillSchema
+ */
+/**
+ * @audit-ok processSkillSchema
+ * @version 1.0.0
+ * @param {skillSchema[]} data
+ * @param {Number} skillId
+ * @param {record} record
+ */
+function processSkillSchema(data, skillId, row) {
+  const prefix = `[TOOL|NOTION_SKILLS].processSkillSchema[${skillId}]: `;
+  try {
+    if (isNaN(data[skillId]?.id)) throw new Error("invalid skill data");
+    const rowId = Number(row[skillTable.id]);
+    if (isNaN(rowId)) throw new Error("invalid record");
+    if (row[skillTable.meta.status !== skillTable.meta.stati.ready])
+      throw new Error("row is not ready to be exported. ");
+    const rawName = String(row[skillTable.name]);
+    const skillName = rawName.slice(rawName.indexOf("]") + 1).trim();
+    console.log(prefix + `processing '${skillName}'...`);
+    /** @type {skillSchema} */
+    const record = {
+      id: skillId,
+      animationId: Number(row[skillTable.animationId]),
+      damage: {
+        critical: parseNotionCheckbox(row[skillTable.damage.critical]),
+        elementId: parseNotionSkillCode(row[skillTable.damage.elementId]) || 0,
+        formula: String(row[skillTable.damage.formula]),
+        type: parseNotionSkillCode(row[skillTable.damage.type]),
+        variance: Number(row[skillTable.damage.variance]),
+      },
+      description: parseNotionString(row[skillTable.description]),
+      effects: parseNotionSkillEffects(row[skillTable.effects]),
+      hitType: parseNotionSkillCode(row[skillTable.hitType]),
+      iconIndex: Number(row[skillTable.iconIndex]),
+      message1: String(row[skillTable.message1]),
+      message2: String(row[skillTable.message2]),
+      mpCost: Number(row[skillTable.mpCost]),
+      name: skillName,
+      note: parseNotionString(row[skillTable.note]),
+      occasion: parseNotionSkillCode(row[skillTable.occasion]),
+      repeats: Number(row[skillTable.repeats]),
+      requiredWtypeId1: parseNotionSkillCode(row[skillTable.requiredWtypeId1]),
+      requiredWtypeId2: parseNotionSkillCode(row[skillTable.requiredWtypeId2]),
+      scope: parseNotionSkillCode(row[skillTable.scope]),
+      speed: Number(row[skillTable.speed]),
+      stypeId: parseNotionSkillCode(row[skillTable.stypeId]),
+      successRate: Number(row[skillTable.successRate]),
+      tpCost: Number(row[skillTable.tpCost]),
+      tpGain: Number(row[skillTable.tpGain]),
+      messageType: skillMessageType,
+    };
+    data[skillId] = record;
+    return true;
+  } catch (e) {
+    console.error(prefix + e.message, e);
+  }
+}
+/**
+ *
+ * @param {String} string
+ * @returns {{
+ * code: Number,
+ * dataId: Number,
+ * value1: Number,
+ * value2: Number
+ * }[]}
+ */
+function parseNotionSkillEffects(string) {
+  return string
+    .split(";")
+    .map((fx) => {
+      if (!!fx && fx.length > 0) {
+        const code = fx.split(".");
+        return {
+          code: Number(code[0] + code[2]),
+          dataId: Number(code[4]) || 0,
+          value1: Number(code[6]) || 0,
+          value2: Number(code[8]) || 0,
+        };
+      }
+    })
+    .filter((obj) => !!obj && Number(obj?.code));
+}
+function parseNotionSkillCode(string) {
+  return Number(string.slice(string.indexOf("[") + 1, string.indexOf("]")));
+}
+function parseNotionCheckbox(string) {
+  if (string === "Yes") return true;
+  else return false;
+}
+function parseNotionString(string) {
+  if (typeof string !== "string") return "";
+  return string.replaceAll("\r", "");
+}
+const skillTable = {
+  id: "skillId",
+  animationId: "Animation",
+  damage: {
+    critical: "Critical hits",
+    elementId: "Damage element",
+    formula: "Formula",
+    type: "Damage type",
+    variance: "Damage variance",
+  },
+  description: "Description",
+  effects: "effects",
+  hitType: "Hit type",
+  iconIndex: "iconIndex",
+  message1: "Message1",
+  message2: "Message2",
+  mpCost: "MP cost",
+  name: "name",
+  note: "note",
+  occasion: "Occasion",
+  repeats: "Repeat",
+  requiredWtypeId1: "Req. Wtype1",
+  requiredWtypeId2: "Req. Wtype2",
+  scope: "Scope",
+  speed: "Speed",
+  stypeId: "Skill type",
+  successRate: "Success",
+  tpCost: "TP cost",
+  tpGain: "TP gain",
+  meta: {
+    set: "Set",
+    status: "Status",
+    stati: {
+      unverified: "unverified",
+      incomplete: "incomplete",
+      inReview: "in review",
+      unMapped: "unmapped",
+      discontinued: "Discontinued",
+      ready: "Ready",
+    },
+    type: "TCG type",
+    types: {
+      creature: "Creature:species",
+      trait: "Trait",
+      instinct: "Instinct",
+      exp: "Exp",
+      event: "Event",
+      habitat: "Habitat",
+      implicit: "Implicit",
+    },
+    subType: "Sub types",
+    subTypes: {
+      block: "Block",
+      impact: "Stress",
+      move: "Comfort",
+      emote: "Emote",
+      common: "Common",
+      uncommon: "Scarse",
+      rare: "Rare",
+      unique: "Unique",
+      instant: "Instant",
+      permanent: "Permanent",
+      tribute: "Tribute",
+      resource: "Resource",
+      territory: "Territory",
+      survive: "Survive",
+      compete: "Compete",
+      interact: "Interact",
+      adapt: "Adapt",
+      habCombo: "Habcombo",
+      comboHab: "Combohab",
+      evoCombo: "Evocombo",
+      comboEvo: "Comboevo",
+      ender: "Ender",
+    },
+  },
+};
 
 main();

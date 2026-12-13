@@ -1,0 +1,172 @@
+﻿name,Action effects,Animation,CGC properties,Critical hits,Damage element,Damage type,Damage variance,Description,Formula,Game scripts,Hit type,MP cost,Message1,Message2,Occasion,Repeat,Req. Wtype1,Req. Wtype2,Scope,Set,Skill type,Speed,Status,Sub types,Success,TCG type,TP cost,TP gain,effects,functions,iconIndex,note,notetags,skillId
+[301] Aralodon minoris,,,"Unplayable (https://app.notion.com/p/Unplayable-098161c07bff4924a21ca7a5522e2de9?pvs=21), Creature variables (https://app.notion.com/p/Creature-variables-baf0bc52d0e8492ba45e176a27f73876?pvs=21), Start in [zoneName] (https://app.notion.com/p/Start-in-zoneName-71ca55aa6e57416894e2643ba402e5b8?pvs=21)",No,,,,,,,,,,,,,,,,SET1: Undergrowth Dwellers,,,unverified,Common,,Creature:species,,,,,,,,301
+81 Bite,,,,No,,,,,,,,,,,,,,,,,[13] CounterImpact (https://app.notion.com/p/13-CounterImpact-203a1df806a9405ea94d507cce149246?pvs=21),,unverified,"Common, Compete",,Instinct,,,,,,,,81
+13 Grab,,,,No,,,,,,,,,,,[0] Always,,,,,,[3] Creature (https://app.notion.com/p/3-Creature-122bb8763b4144c999d18d082290f9c0?pvs=21),,unverified,"Common, Permanent",,Trait,,,,,,,,13
+6 Approach,,,,No,[8] Chemical (https://app.notion.com/p/8-Chemical-336db278137a403aa04d4621fb0d6fd4?pvs=21),[6] MP Drain,,,user._comfort - b._comfort,,,,,,[1] Battle,,,,,,[3] Creature (https://app.notion.com/p/3-Creature-122bb8763b4144c999d18d082290f9c0?pvs=21),,unverified,"Comfort, Common",,Trait,,,,,,,,6
+10 Recovery,,,,No,,,,Disengage temporarily to rest and heal,,,,,,,[0] Always,,,,[11] User,,[12] CounterBlock (https://app.notion.com/p/12-CounterBlock-c4fe51426f85450f9b97b54d36694aee?pvs=21),,unverified,Instant,,Instinct,,,,,,,,10
+101 Explore,,,"Draw X (https://app.notion.com/p/Draw-X-36644c233f1742e5930cd848fc0f63ae?pvs=21), Passives (https://app.notion.com/p/Passives-e81fc4da96c64c60ad53c021c6e8d4ab?pvs=21)",No,,,,,,Interact.explore (https://app.notion.com/p/Interact-explore-525f451e0bf04ed9a7a0834ca7587f9f?pvs=21),,,,,,,,,,SET1: Undergrowth Dwellers,,,in review,"Common, Interact",,Instinct,,,,creatureInstinct (https://app.notion.com/p/creatureInstinct-7ca32b5d7af34083a835b09409bb29b6?pvs=21),,,,101
+67 Preening,,,,No,,,,,,,,,,,,,,,,,,,unverified,"Common, Survive",,Instinct,,,,,,,,67
+21 Comfort,,,,No,,,,,,,,,,,[0] Always,,,,[11] User,,[3] Creature (https://app.notion.com/p/3-Creature-122bb8763b4144c999d18d082290f9c0?pvs=21),,unverified,Comfort,,Instinct,,,,,,,,21
+106 Balance,,,,No,,,,,,,,,,,,,,,,,,,unverified,,,,,,,,,,,106
+107 Assisted jump,,,,No,,,,,,,,,,,,,,,,,,,unverified,,,,,,,,,,,107
+82 Scratch,,,,No,,,,,,,,,,,,,,,,,[13] CounterImpact (https://app.notion.com/p/13-CounterImpact-203a1df806a9405ea94d507cce149246?pvs=21),,unverified,"Common, Compete",,Instinct,,,,,,,,82
+83 Gouge,,,,No,,,,,,,,,,,,,,,,,[13] CounterImpact (https://app.notion.com/p/13-CounterImpact-203a1df806a9405ea94d507cce149246?pvs=21),,unverified,"Compete, Scarce",,Instinct,,,,,,,,83
+84 Stab,,,,No,,,,,,,,,,,,,,,,,[13] CounterImpact (https://app.notion.com/p/13-CounterImpact-203a1df806a9405ea94d507cce149246?pvs=21),,unverified,"Compete, Scarce",,Instinct,,,,,,,,84
+68 Herbivore,,,,No,,,,,,,,,,,,,,,,,,,unverified,"Common, Survive",,Instinct,,,,,,,,68
+69 Carnivore,,,,No,,,,,,,,,,,,,,,,,,,unverified,"Common, Survive",,Instinct,,,,,,,,69
+302 Reodon fragilis,,,"Unplayable (https://app.notion.com/p/Unplayable-098161c07bff4924a21ca7a5522e2de9?pvs=21), Start in [zoneName] (https://app.notion.com/p/Start-in-zoneName-71ca55aa6e57416894e2643ba402e5b8?pvs=21), Prevent Move (https://app.notion.com/p/Prevent-Move-36d34d7f184646369b59374834f3208e?pvs=21), Creature variables (https://app.notion.com/p/Creature-variables-baf0bc52d0e8492ba45e176a27f73876?pvs=21)",No,,,,,,,,,,,,,,,,SET1: Undergrowth Dwellers,,,unverified,Common,,Creature:species,,,,,,,,302
+303 Cloriocirena turgata,,,"Unplayable (https://app.notion.com/p/Unplayable-098161c07bff4924a21ca7a5522e2de9?pvs=21), Start in [zoneName] (https://app.notion.com/p/Start-in-zoneName-71ca55aa6e57416894e2643ba402e5b8?pvs=21), Prevent Move (https://app.notion.com/p/Prevent-Move-36d34d7f184646369b59374834f3208e?pvs=21), Creature variables (https://app.notion.com/p/Creature-variables-baf0bc52d0e8492ba45e176a27f73876?pvs=21)",No,,,,,,,,,,,,,,,,SET1: Undergrowth Dwellers,,,unverified,Common,,Creature:species,,,,,,,,303
+[1] Rest,Add State (https://app.notion.com/p/Add-State-d165c8189ed14e5c9c2392d1a00a4889?pvs=21),,,No,,[4] MP Recover,,"\i[71]: change move state to \stic[16] this turn.
+Refill \i[33] or Replace 1 card.",a.mmp - a.mp,,[0] Certain Hit,0,%1 rests this turn.,,[0] Always,1,,,[11] User,Base,[1] Trait (https://app.notion.com/p/1-Trait-537615ca22fb444fbd9d359590d4f322?pvs=21),1,Ready,Ender,100,Implicit,0,0,2.state.1.addState.16.value1.1,,71,"<BalloonInput:15>
+<Show State 16>
+<Action Start Eval>
+if(user.isActor() && user.mp === user.mmp) {
+console.log(""onRestFull: "");
+$gameMessage.add(""Your hand is full."");
+$gameMessage.setChoices([""Rest without drawing"", ""Discard 1 to draw 1""], 0, 0);
+let callback = (n) => MAGPIE_BATTLECORE._set_switchDiscard(n ? true : false);
+$gameMessage.setChoiceCallback(n => callback(n))
+$gameTroop._interpreter.setWaitMode(""message"");
+};
+if(!a.isActor()) {
+a._stress = a.mmp - a.mp;
+};
+</Action Start Eval>
+<Card Actions>
+if user.handSize < user.mmp
+Jump to draw
+if !$gameSwitches.value(SHELDEX.SWITCH.DISCARD)
+Jump to draw
+Select 1 from Hand
+Move Selected to Discard
+Clear Selection
+Label draw
+if user.currentDeckSize < 1
+Jump to end
+eval user.removeState(6);
+If user.handSize >= user.mmp
+Jump to end
+Draw 1
+Wait 5
+Label end
+if user.handSize < 1
+eval user.addState(6);
+</Card Actions>
+
+<willEndTurn>
+
+<Action Post-Apply Eval>
+if(!a.isActor()) {
+a.gainHp(-a._stress);
+};
+</Action Post-Apply Eval>","BalloonInput (https://app.notion.com/p/BalloonInput-433963d7584f80519ae9e0fb56a5c4a9?pvs=21), Show State (https://app.notion.com/p/Show-State-433963d7584f802a9c7bee6a2d78335d?pvs=21), TUR action start (https://app.notion.com/p/TUR-action-start-433963d7584f80278bc8ff4cbe85fc0d?pvs=21), card actions (https://app.notion.com/p/card-actions-433963d7584f80509b19f52327460175?pvs=21), will end turn (https://app.notion.com/p/will-end-turn-433963d7584f808cab8ec0e9e9f28026?pvs=21), TUR action post-apply (https://app.notion.com/p/TUR-action-post-apply-433963d7584f806c8dffe161d42c36fa?pvs=21)",1
+2 Guard,,,Will end turn (https://app.notion.com/p/Will-end-turn-e0eda5854950499a9f6cea09b46ccacc?pvs=21),No,,,,Basic defence,,,,,,,[1] Battle,,,,[11] User,,[8] Block (https://app.notion.com/p/8-Block-da56a1d3eec543a295a0036c04540a2c?pvs=21),,unverified,Block,,Instinct,,,,,,,,2
+4 Instinct,,,Instinct (https://app.notion.com/p/Instinct-ae33ead6dd204e18a7728dd614e15da2?pvs=21),No,,,,Let the Creature’s instinct guide you on what to do,,,,,,,[0] Always,,,,[11] User,,[7] Reaction (https://app.notion.com/p/7-Reaction-36a615105dd8440c8239a1080f227ee2?pvs=21),,unverified,,,Instinct,,,,,,,,4
+5 Permanent,,,,No,,,,,,,,,,,,,,,,,,,unverified,Permanent,,,,,,,,,,5
+7 Emote,,,,No,,,,,,,,,,,[0] Always,,,,[11] User,,[4] Exp (https://app.notion.com/p/4-Exp-9dc92947ce57491e9a1be898b41408b4?pvs=21),,unverified,Emote,,Instinct,,,,,,,,7
+8 Rest,,,,No,,,,,,,,,,,[0] Always,,,,[11] User,,,,unverified,,,Instinct,,,,,,,,8
+[9] Pass,,,,No,,,,,,,,,,,,,,,,,,,unverified,Ender,,Implicit,,,,,71,,,9
+11 End Turn,,,,No,,,,,,,,,,,[1] Battle,,,,[11] User,,[5] Habitat (https://app.notion.com/p/5-Habitat-3dfcf171085540f895e8f485299797a4?pvs=21),,unverified,,,,,,,,,,,11
+12 Concede,,,,No,,,,,,,,,,,[1] Battle,,,,[11] User,,[7] Reaction (https://app.notion.com/p/7-Reaction-36a615105dd8440c8239a1080f227ee2?pvs=21),,unverified,,,Instinct,,,,,,,,12
+14 Finisher Bonus,,,,No,,,,,,,,,,,,,,,,,,,unverified,,,,,,,,,,,14
+15 Self-Mill,,,,No,,,,,,,,,,,,,,,,,,,unverified,,,,,,,,,,,15
+16 Stress,,,,No,[-1] Normal Attack (https://app.notion.com/p/1-Normal-Attack-84233861e2e3440393ce0ad1bec64f85?pvs=21),[1] HP Damage,,,a.atk - b.def,,,,,,[1] Battle,,,,,,[2] Resource (https://app.notion.com/p/2-Resource-eb95d6c513154a9d8372930a00c152e6?pvs=21),,unverified,Stress,,Instinct,,,,,,,,16
+17 Block,,,,No,,,,,,,,,,,[1] Battle,,,,[11] User,,[8] Block (https://app.notion.com/p/8-Block-da56a1d3eec543a295a0036c04540a2c?pvs=21),,unverified,Block,,Instinct,,,,,,,,17
+26 Sleep,,,,No,,,,,,,,,,,[2] Menu,,,,[11] User,,[12] CounterBlock (https://app.notion.com/p/12-CounterBlock-c4fe51426f85450f9b97b54d36694aee?pvs=21),,unverified,,,Instinct,,,,,,,,26
+41 Survive,,,,No,,,,,,,,,,,[0] Always,,,,[11] User,,[7] Reaction (https://app.notion.com/p/7-Reaction-36a615105dd8440c8239a1080f227ee2?pvs=21),,unverified,"Common, Evocombo, Survive",,Instinct,,,,,,,,41
+42 Compete,,,,No,,,,,,,,,,,,,,,,,[7] Reaction (https://app.notion.com/p/7-Reaction-36a615105dd8440c8239a1080f227ee2?pvs=21),,unverified,"Common, Compete",,Instinct,,,,,,,,42
+43 Interact,,,,No,,,,,,,,,,,,,,,,,,,unverified,"Common, Interact",,Instinct,,,,,,,,43
+44 Adapt,,,,No,,,,,,,,,,,,,,,,,[7] Reaction (https://app.notion.com/p/7-Reaction-36a615105dd8440c8239a1080f227ee2?pvs=21),,unverified,"Adapt, Common",,Instinct,,,,,,,,44
+61 Forage,,,,No,,,,,,,,,,,,,,,,,[7] Reaction (https://app.notion.com/p/7-Reaction-36a615105dd8440c8239a1080f227ee2?pvs=21),,unverified,"Common, Survive",,Instinct,,,,,,,,61
+62 Burrow,,,,No,,,,,,,,,,,,,,,,,[7] Reaction (https://app.notion.com/p/7-Reaction-36a615105dd8440c8239a1080f227ee2?pvs=21),,unverified,"Common, Survive",,Instinct,,,,,,,,62
+62 Scavenge,,,,No,,,,,,,,,,,,,,,,,[7] Reaction (https://app.notion.com/p/7-Reaction-36a615105dd8440c8239a1080f227ee2?pvs=21),,unverified,"Common, Survive",,Instinct,,,,,,,,63
+64 Patrol,,,,No,,,,,,,,,,,,,,,,,[7] Reaction (https://app.notion.com/p/7-Reaction-36a615105dd8440c8239a1080f227ee2?pvs=21),,unverified,"Common, Survive",,Instinct,,,,,,,,64
+65 Refuge,,,,No,,,,,,,,,,,,,,,,,[7] Reaction (https://app.notion.com/p/7-Reaction-36a615105dd8440c8239a1080f227ee2?pvs=21),,unverified,"Common, Survive",,Instinct,,,,,,,,65
+66 Symbiotic protection,,,,No,,,,,,,,,,,,,,,,,[7] Reaction (https://app.notion.com/p/7-Reaction-36a615105dd8440c8239a1080f227ee2?pvs=21),,unverified,"Common, Survive",,Instinct,,,,,,,,66
+70 Omnivore,,,,No,,,,,,,,,,,,,,,,,[7] Reaction (https://app.notion.com/p/7-Reaction-36a615105dd8440c8239a1080f227ee2?pvs=21),,unverified,"Common, Survive",,Instinct,,,,,,,,70
+71 Escape,,,,No,,[6] MP Drain,,,,,,1,,,[1] Battle,,,,[11] User,,[10] Move (https://app.notion.com/p/10-Move-20d71b7f2ae749b7b99bc310ecb2728f?pvs=21),10,unverified,"Common, Survive",,Instinct,1,,,,,,,71
+102 Gamble with weather,,,,No,,,,,,,,,,,,,,,,,,,unverified,Interact,,Instinct,,,,,,,,102
+103 Gamble with Nature,,,,No,,,,,,,,,,,,,,,,,,,unverified,Interact,,Instinct,,,,,,,,103
+104 Gamble with fate,,,,No,,,,,,,,,,,,,,,,,,,unverified,Interact,,Instinct,,,,,,,,104
+105 Inspect,,,,No,,,,,,,,,,,,,,,,,[4] Exp (https://app.notion.com/p/4-Exp-9dc92947ce57491e9a1be898b41408b4?pvs=21),,unverified,Interact,,Instinct,,,,,,,,105
+106 Comfort,,,,No,,,,,,,,,,,,,,,,,[3] Creature (https://app.notion.com/p/3-Creature-122bb8763b4144c999d18d082290f9c0?pvs=21),,unverified,Interact,,Instinct,,,,,,,,106
+107 Assisted Jump,,,,No,,,,,,,,,,,,,,,,,[3] Creature (https://app.notion.com/p/3-Creature-122bb8763b4144c999d18d082290f9c0?pvs=21),,unverified,Interact,,Instinct,,,,,,,,107
+121 Symbiotic strategy,,,,No,,,,,,,,,,,,,,,,,[7] Reaction (https://app.notion.com/p/7-Reaction-36a615105dd8440c8239a1080f227ee2?pvs=21),,unverified,Adapt,,Instinct,,,,,,,,121
+122 Forest camo,,,,No,,,,,,,,,,,,,,,,,[6] Recovery (https://app.notion.com/p/6-Recovery-cd1d6b35376d4ebb8d2fd0669ac3077f?pvs=21),,unverified,Adapt,,Instinct,,,,,,,,122
+123 Woods camo,,,,No,,,,,,,,,,,,,,,,,[6] Recovery (https://app.notion.com/p/6-Recovery-cd1d6b35376d4ebb8d2fd0669ac3077f?pvs=21),,unverified,Adapt,,Instinct,,,,,,,,123
+124 Steppae camo,,,,No,,,,,,,,,,,,,,,,,[6] Recovery (https://app.notion.com/p/6-Recovery-cd1d6b35376d4ebb8d2fd0669ac3077f?pvs=21),,unverified,Adapt,,Instinct,,,,,,,,124
+125 Highlands camo,,,,No,,,,,,,,,,,,,,,,,[6] Recovery (https://app.notion.com/p/6-Recovery-cd1d6b35376d4ebb8d2fd0669ac3077f?pvs=21),,unverified,Adapt,,Instinct,,,,,,,,125
+126 Thundra camo,,,,No,,,,,,,,,,,,,,,,,[6] Recovery (https://app.notion.com/p/6-Recovery-cd1d6b35376d4ebb8d2fd0669ac3077f?pvs=21),,unverified,Adapt,,Instinct,,,,,,,,126
+127 Desert camo,,,,No,,,,,,,,,,,,,,,,,[6] Recovery (https://app.notion.com/p/6-Recovery-cd1d6b35376d4ebb8d2fd0669ac3077f?pvs=21),,unverified,Adapt,,Instinct,,,,,,,,127
+128 Ice camo,,,,No,,,,,,,,,,,,,,,,,[6] Recovery (https://app.notion.com/p/6-Recovery-cd1d6b35376d4ebb8d2fd0669ac3077f?pvs=21),,unverified,Adapt,,Instinct,,,,,,,,128
+130 Mating strategy,,,,No,,,,,,,,,,,,,,,,,[7] Reaction (https://app.notion.com/p/7-Reaction-36a615105dd8440c8239a1080f227ee2?pvs=21),,unverified,Adapt,,Instinct,,,,,,,,130
+129 Ocean camo,,,,No,,,,,,,,,,,,,,,,,[6] Recovery (https://app.notion.com/p/6-Recovery-cd1d6b35376d4ebb8d2fd0669ac3077f?pvs=21),,unverified,Adapt,,Instinct,,,,,,,,129
+131 Mating display,,,,No,,,,,,,,,,,,,,,,,[4] Exp (https://app.notion.com/p/4-Exp-9dc92947ce57491e9a1be898b41408b4?pvs=21),,unverified,Adapt,,Instinct,,,,,,,,131
+132 Vague markings,,,,No,,,,,,,,,,,,,,,,,[6] Recovery (https://app.notion.com/p/6-Recovery-cd1d6b35376d4ebb8d2fd0669ac3077f?pvs=21),,unverified,Adapt,,Instinct,,,,,,,,132
+133 Distinct markings,,,,No,,,,,,,,,,,,,,,,,[6] Recovery (https://app.notion.com/p/6-Recovery-cd1d6b35376d4ebb8d2fd0669ac3077f?pvs=21),,unverified,Adapt,,Instinct,,,,,,,,133
+134 Vivid markings,,,,No,,,,,,,,,,,,,,,,,[6] Recovery (https://app.notion.com/p/6-Recovery-cd1d6b35376d4ebb8d2fd0669ac3077f?pvs=21),,unverified,Adapt,,Instinct,,,,,,,,134
+135 Unique markings,,,,No,,,,,,,,,,,,,,,,,[6] Recovery (https://app.notion.com/p/6-Recovery-cd1d6b35376d4ebb8d2fd0669ac3077f?pvs=21),,unverified,Adapt,,Instinct,,,,,,,,135
+140 Herd strategy,,,,No,,,,,,,,,,,,,,,,,[7] Reaction (https://app.notion.com/p/7-Reaction-36a615105dd8440c8239a1080f227ee2?pvs=21),,unverified,Adapt,,Instinct,,,,,,,,140
+141 Herd rest,,,,No,,,,,,,,,,,,,,,,,[12] CounterBlock (https://app.notion.com/p/12-CounterBlock-c4fe51426f85450f9b97b54d36694aee?pvs=21),,unverified,Adapt,,Instinct,,,,,,,,141
+142 Herd defence,,,,No,,,,,,,,,,,,,,,,,[2] Resource (https://app.notion.com/p/2-Resource-eb95d6c513154a9d8372930a00c152e6?pvs=21),,unverified,Adapt,,Instinct,,,,,,,,142
+143 Herd member,,,,No,,,,,,,,,,,,,,,,,[4] Exp (https://app.notion.com/p/4-Exp-9dc92947ce57491e9a1be898b41408b4?pvs=21),,unverified,Adapt,,Instinct,,,,,,,,143
+144 Herd comfort,,,,No,,,,,,,,,,,,,,,,,[3] Creature (https://app.notion.com/p/3-Creature-122bb8763b4144c999d18d082290f9c0?pvs=21),,unverified,Adapt,,Instinct,,,,,,,,144
+145 Herd foraging,,,,No,,,,,,,,,,,,,,,,,[7] Reaction (https://app.notion.com/p/7-Reaction-36a615105dd8440c8239a1080f227ee2?pvs=21),,unverified,Adapt,,Instinct,,,,,,,,145
+146 Herd vigilance,,,,No,,,,,,,,,,,,,,,,,[3] Creature (https://app.notion.com/p/3-Creature-122bb8763b4144c999d18d082290f9c0?pvs=21),,unverified,Adapt,,Instinct,,,,,,,,146
+160 Pack strategy,,,,No,,,,,,,,,,,,,,,,,[7] Reaction (https://app.notion.com/p/7-Reaction-36a615105dd8440c8239a1080f227ee2?pvs=21),,unverified,Adapt,,Instinct,,,,,,,,160
+141 Pack rest,,,,No,,,,,,,,,,,,,,,,,[12] CounterBlock (https://app.notion.com/p/12-CounterBlock-c4fe51426f85450f9b97b54d36694aee?pvs=21),,unverified,Adapt,,Instinct,,,,,,,,161
+162 Pack member,,,,No,,,,,,,,,,,,,,,,,[4] Exp (https://app.notion.com/p/4-Exp-9dc92947ce57491e9a1be898b41408b4?pvs=21),,unverified,Adapt,,Instinct,,,,,,,,162
+163 Pack comfort,,,,No,,,,,,,,,,,,,,,,,[3] Creature (https://app.notion.com/p/3-Creature-122bb8763b4144c999d18d082290f9c0?pvs=21),,unverified,Adapt,,Instinct,,,,,,,,163
+164 Pack assault,,,,No,,,,,,,,,,,,,,,,,[2] Resource (https://app.notion.com/p/2-Resource-eb95d6c513154a9d8372930a00c152e6?pvs=21),,unverified,Adapt,,Instinct,,,,,,,,164
+165 Pack pounce,,,,No,,,,,,,,,,,,,,,,,[2] Resource (https://app.notion.com/p/2-Resource-eb95d6c513154a9d8372930a00c152e6?pvs=21),,unverified,Adapt,,Instinct,,,,,,,,165
+180 Forage scan,,,,No,,,,,,,,,,,,,,,,,[4] Exp (https://app.notion.com/p/4-Exp-9dc92947ce57491e9a1be898b41408b4?pvs=21),,unverified,Adapt,,Instinct,,,,,,,,180
+181 Scavenge scan,,,,No,,,,,,,,,,,,,,,,,[4] Exp (https://app.notion.com/p/4-Exp-9dc92947ce57491e9a1be898b41408b4?pvs=21),,unverified,Adapt,,Instinct,,,,,,,,181
+182 Hideout,,,,No,,,,,,,,,,,,,,,,,[4] Exp (https://app.notion.com/p/4-Exp-9dc92947ce57491e9a1be898b41408b4?pvs=21),,unverified,Adapt,,Instinct,,,,,,,,182
+183 Thief,,,,No,,,,,,,,,,,,,,,,,[4] Exp (https://app.notion.com/p/4-Exp-9dc92947ce57491e9a1be898b41408b4?pvs=21),,unverified,Adapt,,Instinct,,,,,,,,183
+200 Initial progression,,,,No,,,,,,,,,,,,,,,,,[6] Recovery (https://app.notion.com/p/6-Recovery-cd1d6b35376d4ebb8d2fd0669ac3077f?pvs=21),,unverified,Adapt,,Instinct,,,,,,,,200
+201 Intermediate progression,,,,No,,,,,,,,,,,,,,,,,[6] Recovery (https://app.notion.com/p/6-Recovery-cd1d6b35376d4ebb8d2fd0669ac3077f?pvs=21),,unverified,Adapt,,Instinct,,,,,,,,201
+202 Advanced progression,,,,No,,,,,,,,,,,,,,,,,[6] Recovery (https://app.notion.com/p/6-Recovery-cd1d6b35376d4ebb8d2fd0669ac3077f?pvs=21),,unverified,Adapt,,Instinct,,,,,,,,202
+203 Complete progression,,,,No,,,,,,,,,,,,,,,,,[6] Recovery (https://app.notion.com/p/6-Recovery-cd1d6b35376d4ebb8d2fd0669ac3077f?pvs=21),,unverified,Adapt,,Instinct,,,,,,,,203
+204 Vivid memory,,,,No,,,,,,,,,,,,,,,,,"Untitled (https://app.notion.com/p/ab96c03c7c2c4cbfa84481d6eaf6c409?pvs=21), [5] Habitat (https://app.notion.com/p/5-Habitat-3dfcf171085540f895e8f485299797a4?pvs=21)",,unverified,Instant,,Exp,,,,,,,,204
+205 Amateur hunter,,,,No,,,,,,,,,,,,,,,,,"Untitled (https://app.notion.com/p/ab96c03c7c2c4cbfa84481d6eaf6c409?pvs=21), [5] Habitat (https://app.notion.com/p/5-Habitat-3dfcf171085540f895e8f485299797a4?pvs=21)",,unverified,Instant,,Exp,,,,,,,,205
+206 Eye for opportunity,,,,No,,,,,,,,,,,,,,,,,"Untitled (https://app.notion.com/p/ab96c03c7c2c4cbfa84481d6eaf6c409?pvs=21), [5] Habitat (https://app.notion.com/p/5-Habitat-3dfcf171085540f895e8f485299797a4?pvs=21)",,unverified,Instant,,Exp,,,,,,,,206
+207 Improviser,,,,No,,,,,,,,,,,,,,,,,"Untitled (https://app.notion.com/p/ab96c03c7c2c4cbfa84481d6eaf6c409?pvs=21), [5] Habitat (https://app.notion.com/p/5-Habitat-3dfcf171085540f895e8f485299797a4?pvs=21)",,unverified,Instant,,Exp,,,,,,,,207
+208 Experienced hunter,,,,No,,,,,,,,,,,,,,,,,"Untitled (https://app.notion.com/p/ab96c03c7c2c4cbfa84481d6eaf6c409?pvs=21), [5] Habitat (https://app.notion.com/p/5-Habitat-3dfcf171085540f895e8f485299797a4?pvs=21)",,unverified,Instant,,Exp,,,,,,,,208
+209 Muscle memory,,,,No,,,,,,,,,,,,,,,,,"Untitled (https://app.notion.com/p/ab96c03c7c2c4cbfa84481d6eaf6c409?pvs=21), [5] Habitat (https://app.notion.com/p/5-Habitat-3dfcf171085540f895e8f485299797a4?pvs=21)",,unverified,Instant,,Exp,,,,,,,,209
+220 Chatter call,,,,No,,,,,,,,,,,,,,,,,[4] Exp (https://app.notion.com/p/4-Exp-9dc92947ce57491e9a1be898b41408b4?pvs=21),,unverified,Emote,,Instinct,,,,,,,,220
+221 Chatter reply,,,,No,,,,,,,,,,,,,,,,,[4] Exp (https://app.notion.com/p/4-Exp-9dc92947ce57491e9a1be898b41408b4?pvs=21),,unverified,Emote,,Instinct,,,,,,,,221
+222 Chatter reply,,,,No,,,,,,,,,,,,,,,,,[4] Exp (https://app.notion.com/p/4-Exp-9dc92947ce57491e9a1be898b41408b4?pvs=21),,unverified,Emote,,Instinct,,,,,,,,222
+223 Chatter reply,,,,No,,,,,,,,,,,,,,,,,[4] Exp (https://app.notion.com/p/4-Exp-9dc92947ce57491e9a1be898b41408b4?pvs=21),,unverified,Emote,,Instinct,,,,,,,,223
+224 Chatter reply,,,,No,,,,,,,,,,,,,,,,,[4] Exp (https://app.notion.com/p/4-Exp-9dc92947ce57491e9a1be898b41408b4?pvs=21),,unverified,Emote,,Instinct,,,,,,,,224
+225 Broadcast call,,,,No,,,,,,,,,,,,,,,,,[4] Exp (https://app.notion.com/p/4-Exp-9dc92947ce57491e9a1be898b41408b4?pvs=21),,unverified,Emote,,Instinct,,,,,,,,225
+226 Roar call,,,,No,,,,,,,,,,,,,,,,,[4] Exp (https://app.notion.com/p/4-Exp-9dc92947ce57491e9a1be898b41408b4?pvs=21),,unverified,Emote,,Instinct,,,,,,,,226
+227 Confidence,,,,No,,,,,,,,,,,,,,,,,[6] Recovery (https://app.notion.com/p/6-Recovery-cd1d6b35376d4ebb8d2fd0669ac3077f?pvs=21),,unverified,Emote,,Instinct,,,,,,,,227
+45 Reproduction,,,"Instinct (https://app.notion.com/p/Instinct-ae33ead6dd204e18a7728dd614e15da2?pvs=21), NewOffspring (https://app.notion.com/p/NewOffspring-95d687dd3ff74e13b263a6fd3a2a8663?pvs=21), Offspring.isMature (https://app.notion.com/p/Offspring-isMature-ff9d5a1e354440fcbc043c65a1c902a2?pvs=21), Offspring.NewOffspring (https://app.notion.com/p/Offspring-NewOffspring-f955ba6403dd46ca8238e6dda77b2e0b?pvs=21), Offspring.isDead.!NewOffspring (https://app.notion.com/p/Offspring-isDead-NewOffspring-7c328e9b70464980a8dc5bf81589af4a?pvs=21)",No,,,,,,,,,,,,,,,,,Common Quest Objectives (https://app.notion.com/p/Common-Quest-Objectives-cf0d2807381f4a21be1e502affc22774?pvs=21),,unverified,"Common, Evocombo",,Instinct,,,,,,,,45
+Domination,,,,No,,,,,,,,,,,,,,,,,,,unverified,,,,,,,,,,,
+Adventure,,,,No,,,,,,,,,,,,,,,,,,,unverified,,,,,,,,,,,
+Gathering,,,,No,,,,,,,,,,,,,,,,,,,unverified,,,,,,,,,,,
+72 Base strategy,,,,No,,,,,,,,,,,[0] Always,,,,[11] User,,[7] Reaction (https://app.notion.com/p/7-Reaction-36a615105dd8440c8239a1080f227ee2?pvs=21),,unverified,"Common, Survive",,Instinct,,,,,,,,72
+90 Territoriality,,,,No,,,,,,,,,,,,,,,,,,,unverified,"Common, Compete",,Instinct,,,,,,,,90
+91 Scavenger,,,,No,,,,,,,,,,,,,,,,,,,unverified,"Common, Compete",,Instinct,,,,,,,,91
+92 Dominant,,,,No,,,,,,,,,,,,,,,,,,,unverified,"Common, Compete",,Instinct,,,,,,,,92
+110 Migrate,,,,No,,,,,,,,,,,,,,,,,,,unverified,"Common, Interact",,Instinct,,,,,,,,110
+137 Parenting,,,,No,,,,,,,,,,,,,,,,,[7] Reaction (https://app.notion.com/p/7-Reaction-36a615105dd8440c8239a1080f227ee2?pvs=21),,unverified,"Adapt, Common",,Instinct,,,,,,,,137
+138 Motherhood,,,,No,,,,,,,,,,,,,,,,,[7] Reaction (https://app.notion.com/p/7-Reaction-36a615105dd8440c8239a1080f227ee2?pvs=21),,unverified,"Adapt, Scarce",,Instinct,,,,,,,,138
+139 Fatherhood,,,,No,,,,,,,,,,,,,,,,,[7] Reaction (https://app.notion.com/p/7-Reaction-36a615105dd8440c8239a1080f227ee2?pvs=21),,unverified,"Adapt, Rare",,Instinct,,,,,,,,139
+232 Joy,,,Instinct (https://app.notion.com/p/Instinct-ae33ead6dd204e18a7728dd614e15da2?pvs=21),No,,,,,,,,,,,,,,,,,Common Quest Objectives (https://app.notion.com/p/Common-Quest-Objectives-cf0d2807381f4a21be1e502affc22774?pvs=21),,unverified,"Evocombo, Rare",,Instinct,,,,,,,,232
+231 Pride,,,Instinct (https://app.notion.com/p/Instinct-ae33ead6dd204e18a7728dd614e15da2?pvs=21),No,,,,,,,,,,,,,,,,,Common Quest Objectives (https://app.notion.com/p/Common-Quest-Objectives-cf0d2807381f4a21be1e502affc22774?pvs=21),,unverified,"Evocombo, Rare",,Instinct,,,,,,,,231
+233 Anger,,,Instinct (https://app.notion.com/p/Instinct-ae33ead6dd204e18a7728dd614e15da2?pvs=21),No,,,,,,,,,,,,,,,,,Common Quest Objectives (https://app.notion.com/p/Common-Quest-Objectives-cf0d2807381f4a21be1e502affc22774?pvs=21),,unverified,"Evocombo, Rare",,Instinct,,,,,,,,233
+234 Fear,,,Instinct (https://app.notion.com/p/Instinct-ae33ead6dd204e18a7728dd614e15da2?pvs=21),No,,,,,,,,,,,,,,,,,Common Quest Objectives (https://app.notion.com/p/Common-Quest-Objectives-cf0d2807381f4a21be1e502affc22774?pvs=21),,unverified,"Evocombo, Rare",,Instinct,,,,,,,,234
+235 Sorrow,,,Instinct (https://app.notion.com/p/Instinct-ae33ead6dd204e18a7728dd614e15da2?pvs=21),No,,,,,,,,,,,,,,,,,Common Quest Objectives (https://app.notion.com/p/Common-Quest-Objectives-cf0d2807381f4a21be1e502affc22774?pvs=21),,unverified,"Evocombo, Rare",,Instinct,,,,,,,,235
+73 Hunger,,,Instinct (https://app.notion.com/p/Instinct-ae33ead6dd204e18a7728dd614e15da2?pvs=21),No,[8] Chemical (https://app.notion.com/p/8-Chemical-336db278137a403aa04d4621fb0d6fd4?pvs=21),,,,,,,,,,[0] Always,,,,[11] User,,Common Quest Objectives (https://app.notion.com/p/Common-Quest-Objectives-cf0d2807381f4a21be1e502affc22774?pvs=21),,unverified,"Common, Evocombo",,Instinct,,,,,,,,73
+74 Thirst,,,Instinct (https://app.notion.com/p/Instinct-ae33ead6dd204e18a7728dd614e15da2?pvs=21),No,[8] Chemical (https://app.notion.com/p/8-Chemical-336db278137a403aa04d4621fb0d6fd4?pvs=21),,,,,,,,,,[0] Always,,,,[11] User,,Common Quest Objectives (https://app.notion.com/p/Common-Quest-Objectives-cf0d2807381f4a21be1e502affc22774?pvs=21),,unverified,"Common, Evocombo",,Instinct,,,,,,,,74
+75 Fatigue,,,Instinct (https://app.notion.com/p/Instinct-ae33ead6dd204e18a7728dd614e15da2?pvs=21),No,[8] Chemical (https://app.notion.com/p/8-Chemical-336db278137a403aa04d4621fb0d6fd4?pvs=21),,,,,,,,,,[0] Always,,,,[11] User,,Common Quest Objectives (https://app.notion.com/p/Common-Quest-Objectives-cf0d2807381f4a21be1e502affc22774?pvs=21),,unverified,"Common, Evocombo",,Instinct,,,,,,,,75
+76 Injury,,,Instinct (https://app.notion.com/p/Instinct-ae33ead6dd204e18a7728dd614e15da2?pvs=21),No,[8] Chemical (https://app.notion.com/p/8-Chemical-336db278137a403aa04d4621fb0d6fd4?pvs=21),,,,,,,,,,[0] Always,,,,[11] User,,Common Quest Objectives (https://app.notion.com/p/Common-Quest-Objectives-cf0d2807381f4a21be1e502affc22774?pvs=21),,unverified,"Common, Evocombo",,Instinct,,,,,,,,76
+77 Fitness,,,Instinct (https://app.notion.com/p/Instinct-ae33ead6dd204e18a7728dd614e15da2?pvs=21),No,[8] Chemical (https://app.notion.com/p/8-Chemical-336db278137a403aa04d4621fb0d6fd4?pvs=21),,,,,,,,,,[0] Always,,,,[11] User,,Common Quest Objectives (https://app.notion.com/p/Common-Quest-Objectives-cf0d2807381f4a21be1e502affc22774?pvs=21),,unverified,"Common, Evocombo",,Instinct,,,,,,,,77
+Injury method,,,,No,,,,,,,,,,,,,,,,,,,unverified,,,,,,,,,,,
+seekNRG,,,,No,,,,,,,,,,,,,,,,,,,in review,,,Instinct,,,,,,,,
+purgeGut,,,,No,,,,,,,,,,,,,,,,,,,in review,,,Instinct,,,,Metabolism (https://app.notion.com/p/Metabolism-1893f639cffe40479f6deb561ddac0c6?pvs=21),,,,
+seekWater,,,,No,,,,,,seek(Water) (https://app.notion.com/p/seek-Water-6f092b354b1144b294301a581404da44?pvs=21),,,,,,,,,,,,,in review,,,Instinct,,,,Metabolism (https://app.notion.com/p/Metabolism-1893f639cffe40479f6deb561ddac0c6?pvs=21),,,,
+purgeBladder,,,,No,,,,,,,,,,,,,,,,,,,in review,,,Instinct,,,,Metabolism (https://app.notion.com/p/Metabolism-1893f639cffe40479f6deb561ddac0c6?pvs=21),,,,
+seekSleep,,,,No,,,,,,seek(Rest) (https://app.notion.com/p/seek-Rest-44dc9da61a474d9e86eef4910018d41f?pvs=21),,,,,,,,,,,,,in review,,,Instinct,,,,Metabolism (https://app.notion.com/p/Metabolism-1893f639cffe40479f6deb561ddac0c6?pvs=21),,,,
+Scan,,,,No,,,,,,,,,,,,,,,,,,,in review,,,Instinct,,,,creatureInstinct (https://app.notion.com/p/creatureInstinct-7ca32b5d7af34083a835b09409bb29b6?pvs=21),,,,
